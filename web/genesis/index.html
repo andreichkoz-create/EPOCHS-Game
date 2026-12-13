@@ -1,24 +1,19 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GENESIS • Живой мир</title><style>
-*{box-sizing:border-box}body{margin:0;background:#08100f;color:#e9ecdf;font:14px system-ui,Arial}#view{position:fixed;inset:0}canvas{display:block}.top,.panel,.bottom{position:fixed;background:#0d1716df;border:1px solid #34453b;border-radius:14px;backdrop-filter:blur(14px);box-shadow:0 8px 35px #0007}.top{top:14px;left:14px;right:14px;display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}.brand{font:26px Georgia;color:#d7c092;letter-spacing:3px}.small{color:#91a49c;font-size:11px}.panel{top:85px;right:14px;width:290px;max-height:calc(100vh - 185px);overflow:auto;padding:17px}.bottom{bottom:14px;left:14px;right:14px;display:flex;gap:9px;align-items:center;padding:11px;flex-wrap:wrap}button{background:#243a31;color:#edf1e8;border:1px solid #47604e;border-radius:8px;padding:9px 13px;cursor:pointer}button:hover,button.active{background:#a8966e;color:#0b1211}h2{font:24px Georgia;color:#ddc498;font-weight:normal;margin:7px 0 14px}h3{font:17px Georgia;margin:15px 0 7px;color:#e1cfab}.stat{display:flex;justify-content:space-between;border-bottom:1px solid #30413a;padding:7px 0}.entry{padding:8px 0;border-bottom:1px solid #2d3d37;font-size:12px}.tag{font:10px monospace;color:#cdbb93}.hint{position:fixed;bottom:85px;left:17px;color:#c3d3c7;text-shadow:0 2px 6px black}.spacer{flex:1}@media(max-width:700px){.top{top:7px;left:7px;right:7px}.panel{right:7px;top:102px;width:190px;padding:11px;max-height:calc(100vh - 220px)}.bottom{bottom:7px;left:7px;right:7px}.brand{font-size:20px}.hint{display:none}button{padding:8px}}
-
-
-.panelToggle{display:none}.panelClose{display:none}.mobileInfo{display:none}
-@media(max-width:700px){
- body{font-size:13px;overflow:hidden}
- .top{top:env(safe-area-inset-top,0px);left:0;right:0;border-radius:0 0 14px 14px;gap:5px 12px;padding:7px 12px;justify-content:space-between}
- .top>div:first-child{width:100%;display:flex;align-items:baseline;gap:9px}.top .small{font-size:9px;letter-spacing:.2px}.top .spacer{display:none}.top>div:not(:first-child):not(.spacer){font-size:11px}
- .brand{font-size:21px;letter-spacing:2px}.panel{display:none;top:auto;left:8px;right:8px;bottom:74px;width:auto;max-height:62dvh;max-height:62vh;overflow:auto;padding:15px;z-index:20;border-radius:14px}
- .panel.open{display:block}.panelClose{display:block;position:sticky;float:right;top:0;background:#31483b;padding:5px 9px}
- .panel h2{font-size:22px;margin:4px 0 8px}.panel h3{margin:9px 0 4px}.panel .entry{padding:5px 0}
- .bottom{bottom:calc(8px + env(safe-area-inset-bottom,0px));left:8px;right:8px;gap:5px;padding:7px;justify-content:space-between;border-radius:13px;z-index:21}
- .bottom button{padding:9px 8px;font-size:12px;white-space:nowrap}.bottom #rewrite,.bottom #save,.bottom #stressTest{display:none}.panel.open #stressTest{display:block}.bottom #observerLight{display:inline-block;background:#435b4b;border-color:#9aa978}.bottom #reset{display:inline-block;background:#6f493e;border-color:#b57b63;color:#fff;font-weight:700}
- .panelToggle{display:inline-block}.mobileInfo{display:block;position:fixed;top:95px;left:9px;background:#10211ccc;color:#c5d6ca;font-size:10px;padding:6px 9px;border-radius:8px;pointer-events:none}
- .hint{display:none}
-}
-
-#mapToggle{display:inline-block}#worldMap{display:none;position:fixed;left:12px;bottom:86px;width:220px;background:#0c1918ed;padding:10px;border:1px solid #4a6759;border-radius:12px;z-index:22;box-shadow:0 10px 30px #0008}#worldMap.open{display:block}#mapCanvas{width:200px;height:200px;border-radius:7px;display:block;background:#304e37}#worldMap .small{padding-top:6px}
-@media(max-width:700px){#worldMap{left:8px;bottom:83px;width:192px;padding:7px}#mapCanvas{width:176px;height:176px}.bottom #mapToggle{display:inline-block}}
-</style></head><body><div id="view"></div><div class="top"><div><div class="brand">GENESIS</div><div class="small">АЛЬТЕРНАТИВНОЕ ЧЕЛОВЕЧЕСТВО · ОБСЕРВАТОРИЯ</div></div><div class="spacer"></div><div>ДЕНЬ <strong id="day">0</strong> · <strong id="clock">06:00</strong> · <strong id="season">Весна</strong></div><div>ЖИТЕЛИ <strong id="count">12</strong></div><div>ПОКОЛЕНИЕ <strong id="gen">1</strong></div></div><aside class="panel" id="observerPanel"><button class="panelClose" id="closePanel">✕</button><div class="small">НАБЛЮДЕНИЕ / МИР 001</div><h2 id="subject">Долина истоков</h2><div id="details">Выберите жителя нажатием на фигуру в мире. Камеру можно поворачивать мышью и приближать колесом.</div><h3>Хроника</h3><div id="chronicle"></div><button id="history">Показать объективную историю</button><button id="stressTestPanel">Проверить выживание: 1000 дней</button><div id="testResults" class="small"></div></aside><div class="mobileInfo">Перемещайте камеру пальцем · нажмите на жителя</div><div class="hint">Перетаскивание — вращение · Колесо — масштаб · Нажатие на жителя — наблюдение</div><div id="worldMap"><canvas id="mapCanvas" width="200" height="200"></canvas><div class="small">● жители · ■ пещеры · × поваленные деревья</div></div><div class="bottom"><button id="mapToggle">▦ Карта</button><button class="panelToggle" id="openPanel">☰ Данные</button><button id="play">⏸ Пауза</button><button data-speed="1" class="active">×1</button><button data-speed="10">×10</button><button data-speed="100">×100</button><button id="rewrite">⟲ Переписать память</button><button id="reset">↻ Новый мир</button><button id="stressTest">Тест 1000 дней</button><button id="observerLight" aria-pressed="true">☀ Свет: вкл</button><span class="small" id="save">Локальное сохранение</span></div>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GENESIS • Живой мир</title><link rel="stylesheet" href="./hud.css"></head><body>
+<div id="view"></div>
+<header class="top">
+ <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M2 16 8 8l6 8H2Zm9-4 4-6 7 10h-8M8 19h8"/><circle cx="10" cy="5" r="1" fill="currentColor"/></svg><div>GENESIS<small>Долина истоков</small></div></div>
+ <div class="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18C-2 5 16 6 20 2c1 16-6 21-15 16ZM3 22 15 9"/></svg><strong id="season">Весна</strong><i></i>День <strong id="day">0</strong><i></i><strong id="clock">06:00</strong></div>
+ <div class="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 5 0 0 1 14 0v2m0-15a3.5 3.5 0 0 1 0 6m2 3q4 1 4 6"/></svg><div>Жители<strong id="count">12</strong></div><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-6m0 1-7-6m7 6 7-6M12 16V8"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><circle cx="12" cy="6" r="2"/></svg><div>Поколение<strong id="gen">1</strong></div></div>
+</header>
+<aside class="panel" id="observerPanel"><button class="panelClose" id="closePanel" aria-label="Закрыть">✕</button><div class="small">НАБЛЮДЕНИЕ / МИР 001</div><h2 id="subject">Долина истоков</h2><div id="details">Выберите жителя нажатием на фигуру в мире. Камеру можно поворачивать мышью и приближать колесом.</div><h3>Хроника</h3><div id="chronicle"></div><button id="history">Показать объективную историю</button><button id="stressTestPanel">Проверить выживание: 1000 дней</button><div id="testResults" class="small"></div><div class="settings"><button id="rewrite">Переписать память</button><button id="reset">Новый мир</button></div>
+<span class="small" id="save">Локальное сохранение</span></aside>
+<div id="worldMap"><canvas id="mapCanvas" width="200" height="200"></canvas><div class="small">● жители · ■ пещеры · × поваленные деревья</div></div><nav class="bottom">
+ <button id="mapToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15"/></svg>Карта</button>
+ <button id="openPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>Данные</button><i></i>
+ <button id="play">Пауза</button>
+ <button data-speed="1" class="active">×1</button><button data-speed="10">×10</button><button data-speed="100">×100</button>
+ <i></i><button id="observerLight" aria-pressed="true">☀︎ Свет: вкл</button>
+</nav>
 <script type="module">
 import * as THREE from 'https://esm.sh/three@0.180.0';
 import {OrbitControls} from 'https://esm.sh/three@0.180.0/examples/jsm/controls/OrbitControls.js';
@@ -46,12 +41,12 @@ async function cloudSave(){
  }catch{ /* Keep the local snapshot. */ }finally{cloudWriting=false}
 }
 const scene=new THREE.Scene();scene.background=new THREE.Color('#9cb1aa');scene.fog=new THREE.FogExp2('#a0ada0',0.008);
-const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,1000);camera.position.set(50,66,88);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,1000);camera.position.set(10,15,34);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;$('#view').appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.maxPolarAngle=1.53;controls.minDistance=8;controls.maxDistance=180;controls.enableDamping=true;
-scene.add(new THREE.HemisphereLight('#dce8ed','#314835',2));const sun=new THREE.DirectionalLight('#fff0cb',2.5);sun.position.set(-30,70,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
-function height(x,z){return Math.sin(x*.065)*1.5+Math.cos(z*.075)*2+Math.sin((x+z)*.035)*2+Math.max(0,(Math.abs(x)-43)*.15)}
-const geo=new THREE.PlaneGeometry(170,170,110,110);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,height(x,z))}geo.computeVertexNormals();const ground=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:'#59754b',roughness:1,flatShading:false}));ground.receiveShadow=true;scene.add(ground);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(-2,9,0);controls.maxPolarAngle=1.53;controls.minDistance=8;controls.maxDistance=180;controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight('#dce8ed','#314835',2));const sun=new THREE.DirectionalLight('#fff0cb',2.5);sun.position.set(-30,70,25);sun.castShadow=true;sun.shadow.mapSize.setScalar(innerWidth<700?1024:2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
+import {height,landscape,bank,center,width} from './valley.js';
+const geo=new THREE.PlaneGeometry(170,170,200,200);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,height(x,z))}geo.computeVertexNormals();const ground=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:'#59754b',roughness:1,flatShading:false}));ground.receiveShadow=true;scene.add(ground);
 const river=new THREE.Mesh(new THREE.PlaneGeometry(9,175),new THREE.MeshPhysicalMaterial({color:'#548b94',metalness:.1,roughness:.18,transparent:true,opacity:.88,side:THREE.DoubleSide}));river.rotation.x=-Math.PI/2;river.position.set(-4,0.7,0);scene.add(river);
 const trunkG=new THREE.CylinderGeometry(.24,.42,3.6,7),crownG=new THREE.ConeGeometry(2.2,6,7);
 const trunks=new THREE.InstancedMesh(trunkG,new THREE.MeshStandardMaterial({color:'#56472f'}),420),crowns=new THREE.InstancedMesh(crownG,new THREE.MeshStandardMaterial({color:'#2c5b34',roughness:1}),420);
@@ -66,9 +61,16 @@ let forestInitialized=false;function refreshForestOnce(){if(!forestInitialized){
 const fallenTrees=new Map(),logMaterial=new THREE.MeshStandardMaterial({color:'#755339',roughness:1});
 function forestState(){world.forest=world.forest||{fallen:[],health:{}};world.forest.regrown=world.forest.regrown||{};return world.forest}
 function refreshForest(){const state=forestState(),removed=new Set(state.fallen.map(t=>t.id));for(const [id,t] of Object.entries(state.regrown)){if(forest[Number(id)])Object.assign(forest[Number(id)],t)}
- for(const tree of forest){const gone=removed.has(tree.id);dummy.position.set(tree.x,height(tree.x,tree.z)+1.5*tree.scale,tree.z);
- dummy.rotation.set(0,0,0);dummy.scale.setScalar(gone?0:tree.scale);dummy.updateMatrix();trunks.setMatrixAt(tree.id,dummy.matrix);
- dummy.position.y+=3.3*tree.scale;dummy.updateMatrix();crowns.setMatrixAt(tree.id,dummy.matrix)}
+ for(const tree of forest){
+  const wet=bank(tree.x,tree.z)<.25;
+  const scale=removed.has(tree.id)?0:tree.scale*(wet?.43:.84);
+  dummy.position.set(tree.x,wet?.7:height(tree.x,tree.z)+1.5*scale,tree.z);
+  dummy.rotation.set(wet?Math.PI/2:0,tree.id*.71,0,'YXZ');
+  dummy.scale.setScalar(scale);dummy.updateMatrix();trunks.setMatrixAt(tree.id,dummy.matrix);
+  dummy.position.y+=3.3*scale;
+  if(wet)dummy.scale.setScalar(0);
+  dummy.updateMatrix();crowns.setMatrixAt(tree.id,dummy.matrix)
+ }
  trunks.instanceMatrix.needsUpdate=true;crowns.instanceMatrix.needsUpdate=true;
  for(const item of state.fallen){if(fallenTrees.has(item.id))continue;
  const tree=forest[item.id];if(!tree)continue;const g=new THREE.Group();
@@ -110,7 +112,7 @@ function buildHuman(id){
  for(const side of [-1,1]){part(skin,side*.5,1.16,0,.14,.43,.15);part(skin,side*.2,.45,0,.17,.46,.19)}
  const dark=new THREE.MeshStandardMaterial({color:'#181a18',roughness:.9});
  const ivory=new THREE.MeshStandardMaterial({color:'#e6dcc4',roughness:.75});
- const outfitColors=['#63533f','#70644b','#525f51','#695447','#77715d'];
+ const outfitColors=['#b84f2d','#e4a344','#377982','#924236','#e5c597'];
  clothing.color.set(outfitColors[id%outfitColors.length]);
  for(const side of [-1,1]){
    part(ivory,side*.105,1.865,.255,.072,.054,.02);
@@ -122,6 +124,12 @@ function buildHuman(id){
  part(dark,0,1.68,.26,.095,.022,.018);
  // Articulated overlays pivot at shoulders, hips and knees; original seven
  // parts remain untouched for compatibility with existing animations.
+ const belt=new THREE.MeshStandardMaterial({color:'#512f20'});
+ part(belt,0,.99,0,.427,.094,.30);
+ part(clothing,0,1.49,0,.48,.128,.32);
+ part(hair,0,1.91,-.165,.315,.29,.21);
+ if(id%3===0)part(hair,0,2.18,-.15,.18,.19,.175);
+ if(id%3===1)part(hair,0,1.67,.09,.263,.165,.20);
  const joints=new THREE.Group();joints.name='rig';
  const upperMat=skin,lowerMat=clothing;
  function limb(side,arm){
@@ -150,7 +158,7 @@ for(let i=0;i<65;i++){const x=rnd(-45,45),z=rnd(-45,45);if(Math.abs(x+4)<7)conti
  const bush={x,z,food:rnd(2,7),capacity:7};berryBushes.push(bush);
  const g=new THREE.Group(),leaves=new THREE.Mesh(berryGeo,bushMat);leaves.position.y=.9;leaves.scale.set(1.4,.9,1.3);g.add(leaves);
  for(let b=0;b<4;b++){const berry=new THREE.Mesh(new THREE.SphereGeometry(.13,5,4),fruitMat);berry.position.set(rnd(-.65,.65),rnd(.8,1.4),rnd(-.5,.5));g.add(berry)}
- g.position.set(x,height(x,z),z);scene.add(g);bushMeshes.push(g)}
+ g.position.set(x,height(x,z),z);leaves.castShadow=true;scene.add(g);bushMeshes.push(g)}
 function decorateWildlife(g,species){
  const mat=new THREE.MeshStandardMaterial({color:species==='олень'?'#a9825c':'#62554a',roughness:.96});
  const earGeo=new THREE.ConeGeometry(.16,.44,6);
@@ -164,14 +172,14 @@ function decorateWildlife(g,species){
 const fauna=[];const faunaMeshes=[];const deerBody=new THREE.SphereGeometry(1,9,7);
 for(let i=0;i<17;i++){const animal={id:i,x:rnd(-38,38),z:rnd(-38,38),tx:rnd(-38,38),tz:rnd(-38,38),alive:true,energy:90,species:i<12?'олень':'кабан'};fauna.push(animal);
  const g=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color:i<12?'#9a7051':'#51483d'});
- const torso=new THREE.Mesh(deerBody,mat);torso.scale.set(i<12?1.1:.85,.55,.46);torso.position.y=1.1;g.add(torso);
+ const torso=new THREE.Mesh(deerBody,mat);torso.scale.set(i<12?1.1:.85,.55,.46);torso.position.y=1.1;torso.castShadow=true;g.add(torso);
  const head=new THREE.Mesh(deerBody,mat);head.scale.set(.35,.38,.35);head.position.set(.85,1.35,0);g.add(head);
  for(const x of [-.62,.6])for(const z of [-.28,.28]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.10,.13,.85,5),mat);leg.position.set(x,.46,z);g.add(leg)}
  decorateWildlife(g,animal.species);g.userData.animal=i;scene.add(g);faunaMeshes.push(g)}
 const fish=[];for(let i=0;i<20;i++){const f={z:rnd(-70,70),speed:rnd(.5,1.7)};fish.push(f);
- const m=new THREE.Mesh(new THREE.ConeGeometry(.25,.9,5),new THREE.MeshStandardMaterial({color:'#b7d7cb',metalness:.4,roughness:.2}));m.rotation.x=Math.PI/2;m.position.set(-4+rnd(-2,2),.85,f.z);scene.add(m);f.mesh=m}
+ const m=new THREE.Mesh(new THREE.SphereGeometry(.185,7,5),new THREE.MeshStandardMaterial({color:'#b7d7cb',metalness:.4,roughness:.2}));m.scale.y=2.5;m.rotation.x=Math.PI/2;m.position.set(-4+rnd(-2,2),.60,f.z);scene.add(m);f.mesh=m}
 const caves=[{x:33,z:21,capacity:8},{x:-34,z:-22,capacity:7},{x:31,z:-37,capacity:6}];
-const caveMeshes=[];for(const c of caves){const stone=new THREE.Mesh(new THREE.DodecahedronGeometry(5,1),new THREE.MeshStandardMaterial({color:'#5b605b',roughness:1}));stone.scale.set(1.5,.8,1.1);stone.position.set(c.x,height(c.x,c.z)+2,c.z);scene.add(stone);const mouth=new THREE.Mesh(new THREE.CircleGeometry(2,16),new THREE.MeshStandardMaterial({color:'#101719',side:THREE.DoubleSide}));mouth.position.set(c.x,caveFloor(c)+1,c.z+4.8);scene.add(mouth);caveMeshes.push(stone)}
+const caveMeshes=[];for(const c of caves){const stone=new THREE.Mesh(new THREE.DodecahedronGeometry(5,1),new THREE.MeshStandardMaterial({color:'#5b605b',roughness:1}));stone.scale.set(1.5,.8,1.1);stone.position.set(c.x,height(c.x,c.z)+2,c.z);stone.castShadow=true;stone.receiveShadow=true;stone.material.flatShading=true;scene.add(stone);const mouth=new THREE.Mesh(new THREE.CircleGeometry(2,16),new THREE.MeshStandardMaterial({color:'#101719',side:THREE.DoubleSide}));mouth.position.set(c.x,caveFloor(c)+1,c.z+4.8);scene.add(mouth);caveMeshes.push(stone)}
 function caveFloor(c){return height(c.x,c.z)}
 const stones=[];for(let i=0;i<85;i++){const x=rnd(-73,73),z=rnd(-73,73);const q={x,z,quality:rnd(0,1)};stones.push(q);const m=new THREE.Mesh(new THREE.DodecahedronGeometry(rnd(.3,.75),0),new THREE.MeshStandardMaterial({color:'#7f857b'}));m.position.set(x,height(x,z)+.23,z);scene.add(m)}
 function seasonName(){return ['Весна','Лето','Осень','Зима'][Math.floor(((world.day%360)+360)%360/90)]}
@@ -236,8 +244,8 @@ scene.add(wildflowers);
 function applySeasonAppearance(){
  const current=seasonName();if(current===lastVisualSeason)return;lastVisualSeason=current;
  const palette={
- 'Весна':{ground:'#668e54',trees:'#43824b',grass:'#91b867',bush:'#47894a',fog:'#a1b9ae'},
- 'Лето':{ground:'#597c39',trees:'#285f34',grass:'#83a94d',bush:'#39763a',fog:'#b0c4aa'},
+ 'Весна':{ground:'#a9cd78',trees:'#468962',grass:'#91b867',bush:'#47894a',fog:'#a1b9ae'},
+ 'Лето':{ground:'#92b65c',trees:'#285f34',grass:'#83a94d',bush:'#39763a',fog:'#b0c4aa'},
  'Осень':{ground:'#8b7849',trees:'#b66d36',grass:'#a38a51',bush:'#8d733b',fog:'#b7a892'},
  'Зима':{ground:'#c6d0ca',trees:'#879287',grass:'#bdc9c7',bush:'#8e9992',fog:'#b7cbd3'}
  };
@@ -553,7 +561,7 @@ function ecosystemState(){
 }
 function spawnFaunaMesh(a){
  const g=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color:a.species==='олень'?'#9a7051':'#51483d'});
- const torso=new THREE.Mesh(deerBody,mat);torso.scale.set(a.species==='олень'?1.1:.85,.55,.46);torso.position.y=1.1;g.add(torso);
+ const torso=new THREE.Mesh(deerBody,mat);torso.scale.set(a.species==='олень'?1.1:.85,.55,.46);torso.position.y=1.1;torso.castShadow=true;g.add(torso);
  const head=new THREE.Mesh(deerBody,mat);head.scale.set(.35,.38,.35);head.position.set(.85,1.35,0);g.add(head);
  for(const x of [-.62,.6])for(const z of [-.28,.28]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.10,.13,.85,5),mat);leg.position.set(x,.46,z);g.add(leg)}
  decorateWildlife(g,a.species);scene.add(g);return g;
@@ -652,7 +660,8 @@ function tick(dt){
 }
 function renderUI(){$('#day').textContent=Math.floor(world.day);$('#season').textContent=seasonName();$('#clock').textContent=String(Math.floor((world.day%1)*24)).padStart(2,'0')+':'+String(Math.floor((world.day%1*24%1)*60)).padStart(2,'0');$('#count').textContent=world.people.filter(p=>p.alive).length;$('#gen').textContent=Math.max(1,...world.people.map(p=>p.kin.length?2:1));const p=world.people.find(p=>p.id===selected);$('#subject').textContent=p?p.name:'Долина истоков';$('#details').innerHTML=p?'<div class="stat">Возраст <b>'+p.age.toFixed(1)+'</b></div><div class="stat">Здоровье <b>'+Math.max(0,p.health).toFixed(0)+'</b></div><div class="stat">Жажда <b>'+p.thirst.toFixed(0)+'</b></div><div class="stat">Голод <b>'+p.hunger.toFixed(0)+'</b></div><h3>Навыки</h3>'+Object.entries(p.skills).map(([k,v])=>'<div class="stat">'+k+' <b>'+v.toFixed(1)+'</b></div>').join('')+'<h3>Личность и намерения</h3><div class="stat">Цель <b>'+((p.mind||{}).intent||'выжить')+'</b></div><div class="stat">Экспериментов <b>'+((p.mind||{}).experiments||0)+'</b></div><div class="stat">Успешных <b>'+((p.mind||{}).successful||0)+'</b></div><h3>Гипотезы</h3>'+Object.entries((p.mind||{}).beliefs||{}).map(([k,v])=>'<div class="stat">'+k+' <b>'+Math.round(v.confidence*100)+'%</b></div>').join('')+'<h3>Предметы из экспериментов</h3><div class="stat">Создано <b>'+((p.artifacts||[]).length)+'</b></div>'+'<h3>Личный опыт</h3>'+((p.mind||{}).episodes||[]).slice(-6).reverse().map(e=>'<div class="entry">'+e.message+'</div>').join('')+'<h3>Исследованные явления</h3>'+Object.entries(p.knowledge||{}).filter(([k,v])=>v>1).map(([k,v])=>'<div class="stat">'+k+' <b>'+Math.round(v)+'%</b></div>').join('')+'<h3>Субъективная память</h3>'+p.memory.map(x=>'<div class="entry">'+x+'</div>').join(''):'Мир существует без ваших команд. Нажмите на жителя, чтобы увидеть его развитие. Открытия возникают из приобретённых навыков.';$('#chronicle').innerHTML=(truthMode?world.truth.slice(-12).reverse():world.chronicle.slice(0,12)).map(e=>'<div class="entry"><span class="tag">ДЕНЬ '+e.day+'</span><br>'+e.message+'</div>').join('');$('#history').textContent=truthMode?'Показать память мира':'Показать объективную историю'}
 function save(){if(testingPopulation)return;try{localStorage.setItem('genesis-world-v1',JSON.stringify(world));$('#save').textContent='✓ Сохранено в браузере'}catch{$('#save').textContent='Сохранение недоступно'}}
-function animate(now){requestAnimationFrame(animate);const delta=Math.min(.08,(now-last)/1000);last=now;controls.update();refreshForestOnce();syncAnimals();drawSaplings();animateFallenTrees(delta);ensureMaterialResources();ensureStructures();illuminate();applySeasonAppearance();animateSeasonParticles(delta,now);animateVisualWorld(now,delta);animateEcology(delta);animateHumanActions(now);if(!paused){tAccum+=delta*speed*.5;let iter=0;while(tAccum>=.25&&iter++<25){tick(.25);tAccum-=.25}}uiAccum+=delta;if(uiAccum>.5){updatePeople();renderUI();renderWorldMap();uiAccum=0}river.material.roughness=.14+.06*Math.sin(now*.001);renderer.render(scene,camera)}
+const drawValley=landscape({scene,ground,river,riverBank,crowns,trunks,grass,ambient,sun,renderer,cloudLayer,streamRipples});
+function animate(now){requestAnimationFrame(animate);const delta=Math.min(.08,(now-last)/1000);last=now;controls.update();refreshForestOnce();syncAnimals();drawSaplings();animateFallenTrees(delta);ensureMaterialResources();ensureStructures();illuminate();applySeasonAppearance();animateSeasonParticles(delta,now);animateVisualWorld(now,delta);animateEcology(delta);animateHumanActions(now);if(!paused){tAccum+=delta*speed*.5;let iter=0;while(tAccum>=.25&&iter++<25){tick(.25);tAccum-=.25}}uiAccum+=delta;if(uiAccum>.5){updatePeople();renderUI();renderWorldMap();uiAccum=0}river.material.roughness=.14+.06*Math.sin(now*.001);drawValley(now*.001,camera,observerLight?1:Math.max(0,-Math.cos(world.day*Math.PI*2)),observerLight);renderer.render(scene,camera)}
 async function runPopulationTest(){
  const button=$('#stressTestPanel'),result=$('#testResults');if(testingPopulation)return;testingPopulation=true;button.disabled=true;result.textContent='Тест запущен…';
  const live=world,storedBush=berryBushes.map(b=>b.food),storedAnimals=fauna.map(a=>({...a}));
@@ -679,18 +688,23 @@ function renderWorldMap(){
  const canvas=$('#mapCanvas'),ctx=canvas.getContext('2d'),W=200;
  ctx.fillStyle='#45683e';ctx.fillRect(0,0,W,W);
  const px=x=>(x+85)/170*W,pz=z=>(z+85)/170*W;
- ctx.fillStyle='#477b8c';ctx.fillRect(px(-8.5),0,px(-.5)-px(-8.5),W);
+ ctx.fillStyle='#529faf';
+ for(let row=0;row<W;row++){
+  const z=row/W*170-85;ctx.fillRect(px(center(z)-width(z)),row,2*width(z)*W/170,1);
+ }
  ctx.fillStyle='#254d31';for(const tree of forest){ctx.fillRect(px(tree.x),pz(tree.z),2,2)}
  const fallen=new Set(forestState().fallen.map(t=>t.id));
- ctx.fillStyle='#d99b58';for(const id of fallen){const t=forest[id];if(t)ctx.fillRect(px(t.x)-1,pz(t.z)-1,4,4)}
+ ctx.strokeStyle='#ffcb74';for(const id of fallen){const t=forest[id];if(t){
+  const x=px(t.x),y=pz(t.z);ctx.beginPath();ctx.moveTo(x-2,y-2);ctx.lineTo(x+2,y+2);ctx.moveTo(x+2,y-2);ctx.lineTo(x-2,y+2);ctx.stroke()
+ }}
  ctx.fillStyle='#cfb58b';for(const c of caves)ctx.fillRect(px(c.x)-3,pz(c.z)-3,6,6);
  ctx.fillStyle='#ffffff';for(const p of world.people)if(p.alive){ctx.beginPath();ctx.arc(px(p.x),pz(p.z),2.4,0,Math.PI*2);ctx.fill()}
 }
 $('#mapToggle').onclick=()=>{$('#worldMap').classList.toggle('open');renderWorldMap()};
-$('#observerLight').onclick=()=>{observerLight=!observerLight;localStorage.setItem('genesis-observer-light',observerLight?'on':'off');$('#observerLight').textContent=observerLight?'☀ Свет: вкл':'☾ Свет: выкл';$('#observerLight').setAttribute('aria-pressed',String(observerLight));illuminate()};$('#observerLight').textContent=observerLight?'☀ Свет: вкл':'☾ Свет: выкл';$('#observerLight').setAttribute('aria-pressed',String(observerLight));$('#openPanel').onclick=()=>$('#observerPanel').classList.toggle('open');$('#closePanel').onclick=()=>$('#observerPanel').classList.remove('open');$('#play').onclick=()=>{paused=!paused;$('#play').textContent=paused?'▶ Продолжить':'⏸ Пауза'};document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{speed=Number(b.dataset.speed);document.querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('active',x===b))});$('#history').onclick=()=>{truthMode=!truthMode;renderUI()};$('#rewrite').onclick=()=>{world.revision++;for(const p of world.people)if(p.alive)p.memory=['Эта долина всегда была такой, сколько я себя помню.'];world.truth.push({day:Math.floor(world.day),message:'ОБЪЕКТИВНО: наблюдатель переписал субъективную память жителей. Ревизия '+world.revision});world.chronicle.unshift({day:Math.floor(world.day),message:'Долина кажется жителям неизменной.'});renderUI();save()};$('#reset').onclick=()=>{if(!confirm('Обнулить мир и начать сначала? Все жители, открытия и локальная история текущего мира будут удалены.'))return;
+$('#observerLight').onclick=()=>{observerLight=!observerLight;localStorage.setItem('genesis-observer-light',observerLight?'on':'off');$('#observerLight').textContent=observerLight?'☀︎ Свет: вкл':'☾ Свет: выкл';$('#observerLight').setAttribute('aria-pressed',String(observerLight));illuminate()};$('#observerLight').textContent=observerLight?'☀︎ Свет: вкл':'☾ Свет: выкл';$('#observerLight').setAttribute('aria-pressed',String(observerLight));$('#openPanel').onclick=()=>$('#observerPanel').classList.toggle('open');$('#closePanel').onclick=()=>$('#observerPanel').classList.remove('open');$('#play').onclick=()=>{paused=!paused;$('#play').toggleAttribute('data-resume',paused);$('#play').textContent=paused?'▶ Продолжить':'Пауза'};document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{speed=Number(b.dataset.speed);document.querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('active',x===b))});$('#history').onclick=()=>{truthMode=!truthMode;renderUI()};$('#rewrite').onclick=()=>{world.revision++;for(const p of world.people)if(p.alive)p.memory=['Эта долина всегда была такой, сколько я себя помню.'];world.truth.push({day:Math.floor(world.day),message:'ОБЪЕКТИВНО: наблюдатель переписал субъективную память жителей. Ревизия '+world.revision});world.chronicle.unshift({day:Math.floor(world.day),message:'Долина кажется жителям неизменной.'});renderUI();save()};$('#reset').onclick=()=>{if(!confirm('Обнулить мир и начать сначала? Все жители, открытия и локальная история текущего мира будут удалены.'))return;
  for(const mesh of meshes.values())scene.remove(mesh);meshes.clear();
  world=newWorld();for(const [id,m] of saplingMeshes){scene.remove(m)}saplingMeshes.clear();for(let i=17;i<faunaMeshes.length;i++)scene.remove(faunaMeshes[i]);fauna.length=17;faunaMeshes.length=17;forest.forEach((t,i)=>{t.x=treeRandom(i*3+1)*160-80;t.z=treeRandom(i*3+2)*160-80;t.scale=.7+treeRandom(i*3+3)*.9});selected=null;tAccum=0;paused=false;speed=1;for(const e of fallenTrees.values())scene.remove(e.group);fallenTrees.clear();forestInitialized=false;refreshForest();
- $('#play').textContent='⏸ Пауза';
+ $('#play').removeAttribute('data-resume');$('#play').textContent='Пауза';
  document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('active',b.dataset.speed==='1'));
  // A new cloud identity prevents restoring the previous snapshot after a reset.
  if(globalThis.crypto?.getRandomValues){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);worldKey=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('genesis-cloud-key',worldKey)}
